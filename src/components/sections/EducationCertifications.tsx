@@ -28,7 +28,7 @@ export default function EducationCertifications() {
     <section id="education" className="py-20 scroll-mt-20">
       <div className="grid gap-12 lg:grid-cols-2">
         
-        {/* Education Pane */}
+        {/* Education Section */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -55,8 +55,11 @@ export default function EducationCertifications() {
                 <h3 className="text-lg font-bold text-white tracking-tight">
                   {edu.degree}
                 </h3>
-                <p className="text-sm font-semibold text-brand-cyan mt-1">
+                <p className="text-sm font-semibold text-brand-violet mt-1 font-mono">
                   {edu.school}
+                </p>
+                <p className="text-xs text-slate-400 mt-2 leading-relaxed">
+                  {edu.details}
                 </p>
                 <div className="flex flex-wrap gap-x-4 gap-y-2 mt-4 text-xs text-slate-500 font-mono">
                   <span className="flex items-center gap-1.5">
@@ -79,7 +82,7 @@ export default function EducationCertifications() {
           </div>
         </motion.div>
 
-        {/* Certifications Pane */}
+        {/* Certifications Section */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -98,7 +101,6 @@ export default function EducationCertifications() {
 
           <div className="space-y-4">
             {certifications.map((cert, idx) => {
-              // Highlight AWS and GenAI specifically
               const isCloudOrAI = cert.name.toLowerCase().includes("aws") || cert.name.toLowerCase().includes("genai") || cert.name.toLowerCase().includes("vertex");
               return (
                 <motion.div
@@ -107,7 +109,7 @@ export default function EducationCertifications() {
                   className={`glass-card rounded-2xl p-5 border flex gap-4 ${
                     isCloudOrAI 
                       ? "border-brand-emerald/20 bg-slate-950/20 hover:border-brand-emerald/40" 
-                      : "border-white/5 bg-slate-900/10"
+                      : "border-white/5 bg-slate-900/10 hover:border-brand-cyan/20"
                   }`}
                 >
                   <div className={`shrink-0 rounded-xl p-2.5 h-fit border ${
@@ -122,11 +124,11 @@ export default function EducationCertifications() {
                       <h3 className="text-sm sm:text-base font-bold text-white tracking-tight truncate pr-2">
                         {cert.name}
                       </h3>
-                      <span className="shrink-0 rounded-full bg-slate-900 border border-white/5 px-2.5 py-0.5 text-[10px] font-semibold text-slate-500 font-mono">
+                      <span className="shrink-0 rounded-full bg-slate-900 border border-white/5 px-2.5 py-0.5 text-[9px] font-semibold text-slate-500 font-mono">
                         {cert.date}
                       </span>
                     </div>
-                    <p className="text-xs font-semibold text-brand-cyan mt-0.5">
+                    <p className="text-xs font-semibold text-brand-violet mt-0.5 font-mono">
                       {cert.issuer}
                     </p>
                     {cert.detail && (

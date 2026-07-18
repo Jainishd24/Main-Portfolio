@@ -15,32 +15,32 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Jainish Devpura | Full Stack & Backend Developer Intern",
-  description: "Computer Science undergraduate specializing in the MERN stack (MongoDB, Express, React, Node.js) and AWS cloud services. Seeking developer internship opportunities.",
+  title: "Jainish Devpura | Full Stack Developer & AI Engineer",
+  description: "B.Tech Computer Science student at NMIMS specializing in scalable Node.js backends, React/Next.js frontends, and multi-agent AI ecosystems with LangGraph.",
   keywords: [
     "Jainish Devpura",
     "Full Stack Developer",
-    "Backend Developer",
-    "Node.js Intern",
+    "AI Engineer",
     "MERN Stack Developer",
-    "Software Engineering Intern",
-    "NMIMS Computer Science",
-    "React Developer",
-    "AWS Intern",
+    "Backend Developer",
+    "Next.js Developer",
+    "LangGraph AI",
+    "NMIMS Shirpur",
+    "Software Engineer Portfolio",
   ],
   authors: [{ name: "Jainish Devpura", url: "https://github.com/Jainishd24" }],
   openGraph: {
-    title: "Jainish Devpura | Full Stack & Backend Developer Portfolio",
-    description: "Computer Science undergraduate specializing in Node.js, React, and cloud architectures. View projects and resume.",
-    url: "https://jainishdevpura.vercel.app", // standard expected deployment domain
+    title: "Jainish Devpura | Premium Developer Portfolio",
+    description: "I build scalable web applications and AI-powered products using modern technologies. View my projects, certifications, and timeline.",
+    url: "https://jainishdevpura.vercel.app",
     siteName: "Jainish Devpura Portfolio",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jainish Devpura | Full Stack & Backend Developer",
-    description: "Computer Science undergraduate specializing in Node.js, React, and cloud architectures. View projects and resume.",
+    title: "Jainish Devpura | Full Stack Developer & AI Engineer",
+    description: "B.Tech Computer Science student at NMIMS specializing in scalable Node.js backends, React/Next.js frontends, and LangGraph AI agent workflows.",
   },
   robots: {
     index: true,
@@ -63,17 +63,32 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full scroll-smooth antialiased`}
+      suppressHydrationWarning
     >
-      <body className="relative min-h-screen bg-bg-dark text-slate-100 flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200">
-        {/* Decorative background gradients */}
+      <head>
+        {/* Inline blocker script to prevent theme flashing */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  document.documentElement.setAttribute('data-theme', 'dark');
+                } catch (e) {}
+              })();
+            `,
+          }}
+        />
+      </head>
+      <body className="relative min-h-screen bg-bg-dark text-slate-100 flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200 transition-colors duration-300">
+        {/* Decorative background grids */}
         <div className="pointer-events-none fixed inset-0 z-0 hero-glow" />
-        <div className="pointer-events-none fixed inset-0 z-0 grid-bg opacity-30" />
+        <div className="pointer-events-none fixed inset-0 z-0 grid-bg opacity-[0.25]" />
         
-        {/* Dynamic moving ambient glow blur in background */}
+        {/* Ambient moving blurs */}
         <div className="pointer-events-none fixed top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-cyan-900/10 blur-[120px] animate-glow" />
         <div className="pointer-events-none fixed bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-violet-900/10 blur-[120px] animate-glow [animation-delay:4s]" />
 
-        {/* Content Wrapper */}
+        {/* Content wrap */}
         <div className="relative z-10 flex flex-col flex-1">
           {children}
         </div>

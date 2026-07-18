@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, Phone, Copy, Check, Send } from "lucide-react";
+import { Mail, Check, Copy, Github, Linkedin, Phone } from "lucide-react";
 import { profile } from "@/data/portfolioData";
 
 export default function Contact() {
@@ -15,7 +15,8 @@ export default function Contact() {
 
   return (
     <section id="contact" className="py-20 scroll-mt-20">
-      <div className="flex flex-col gap-3 mb-10 text-center items-center">
+      {/* Section Header */}
+      <div className="flex flex-col gap-3 mb-12 text-center items-center">
         <span className="text-xs uppercase tracking-widest text-brand-cyan font-bold font-mono">
           Reach Out
         </span>
@@ -23,62 +24,79 @@ export default function Contact() {
           Let&apos;s Build Something Great Together
         </h2>
         <p className="text-slate-400 text-sm sm:text-base max-w-lg mt-2">
-          Open to full-stack, backend, frontend, and software engineering internship opportunities. Let&apos;s connect!
+          Open to full-stack, backend, and software engineering roles or internships. Connect with me directly.
         </p>
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2 max-w-3xl mx-auto w-full">
+      <div className="max-w-3xl mx-auto w-full space-y-6">
         
-        {/* Email card */}
-        <div className="glass-card rounded-2xl p-6 sm:p-8 border border-white/5 bg-slate-900/10 flex flex-col justify-between min-h-[200px]">
-          <div>
-            <div className="flex items-center gap-2.5 mb-4">
+        {/* Core contact cards */}
+        <div className="grid gap-4 sm:grid-cols-2">
+          {/* Email Copy Card */}
+          <div className="glass-card rounded-2xl p-5 border border-white/5 bg-slate-900/10 flex items-center justify-between">
+            <div className="flex items-center gap-3">
               <span className="rounded-xl border border-brand-cyan/20 bg-brand-cyan/10 p-2.5 text-brand-cyan">
-                <Mail size={20} />
+                <Mail size={18} />
               </span>
-              <span className="text-xs font-semibold text-white font-mono uppercase tracking-wider">Email</span>
+              <div>
+                <span className="text-[10px] uppercase font-bold text-slate-500 font-mono">Direct Email</span>
+                <p className="text-xs sm:text-sm font-semibold text-white">{profile.email}</p>
+              </div>
             </div>
-            <p className="text-slate-300 text-sm sm:text-base font-semibold break-all">
-              {profile.email}
-            </p>
+            <button
+              onClick={handleCopyEmail}
+              className="rounded-lg border border-slate-800 bg-slate-950 hover:bg-slate-900 hover:text-white p-2.5 text-slate-400 transition-all cursor-pointer"
+              title="Copy email to clipboard"
+            >
+              {copied ? <Check size={14} className="text-brand-emerald" /> : <Copy size={14} />}
+            </button>
           </div>
-          <button
-            onClick={handleCopyEmail}
-            className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 border border-slate-700 hover:border-slate-500 hover:bg-slate-800 text-slate-300 py-3.5 text-xs font-semibold uppercase tracking-wider transition-colors w-full cursor-pointer"
-          >
-            {copied ? (
-              <>
-                <Check size={14} className="text-brand-emerald" />
-                Copied to Clipboard
-              </>
-            ) : (
-              <>
-                <Copy size={14} />
-                Copy Email Address
-              </>
-            )}
-          </button>
+
+          {/* Phone Info Card */}
+          <div className="glass-card rounded-2xl p-5 border border-white/5 bg-slate-900/10 flex items-center gap-3">
+            <span className="rounded-xl border border-brand-violet/20 bg-brand-violet/10 p-2.5 text-brand-violet">
+              <Phone size={18} />
+            </span>
+            <div>
+              <span className="text-[10px] uppercase font-bold text-slate-500 font-mono">Phone Number</span>
+              <p className="text-xs sm:text-sm font-semibold text-white">
+                <a href={`tel:${profile.phone}`} className="hover:text-brand-cyan transition-colors">
+                  {profile.phone}
+                </a>
+              </p>
+            </div>
+          </div>
         </div>
 
-        {/* Phone card */}
-        <div className="glass-card rounded-2xl p-6 sm:p-8 border border-white/5 bg-slate-900/10 flex flex-col justify-between min-h-[200px]">
-          <div>
-            <div className="flex items-center gap-2.5 mb-4">
-              <span className="rounded-xl border border-brand-emerald/20 bg-brand-emerald/10 p-2.5 text-brand-emerald">
-                <Phone size={20} />
-              </span>
-              <span className="text-xs font-semibold text-white font-mono uppercase tracking-wider">Phone</span>
-            </div>
-            <p className="text-slate-300 text-sm sm:text-base font-semibold">
-              {profile.phone}
-            </p>
-          </div>
+        {/* Social connections */}
+        <div className="grid grid-cols-2 gap-4">
           <a
-            href={`tel:${profile.phone.replace(/\s/g, "")}`}
-            className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 border border-slate-700 hover:border-slate-500 hover:bg-slate-800 text-slate-300 py-3.5 text-xs font-semibold uppercase tracking-wider transition-colors w-full text-center"
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="glass-card rounded-2xl p-5 border border-white/5 bg-slate-900/10 hover:border-brand-cyan/20 hover:scale-103 flex flex-col items-center justify-center text-center transition-all"
           >
-            Call Directly
+            <Github size={24} className="text-slate-400 group-hover:text-white mb-2 animate-[pulse_3s_infinite]" />
+            <span className="text-xs font-bold text-slate-400 font-mono">GitHub</span>
           </a>
+          
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="glass-card rounded-2xl p-5 border border-white/5 bg-slate-900/10 hover:border-brand-cyan/20 hover:scale-103 flex flex-col items-center justify-center text-center transition-all"
+          >
+            <Linkedin size={24} className="text-blue-500 mb-2" />
+            <span className="text-xs font-bold text-slate-400 font-mono">LinkedIn</span>
+          </a>
+        </div>
+
+        {/* Active Status board */}
+        <div className="glass-card rounded-2xl p-5 border border-brand-emerald/15 bg-brand-emerald/5 flex items-center justify-center gap-3">
+          <span className="h-2.5 w-2.5 rounded-full bg-brand-emerald animate-pulse shrink-0" />
+          <span className="text-xs font-bold text-brand-emerald uppercase tracking-wider font-mono text-center">
+            Currently open for Full Time & Internship Roles
+          </span>
         </div>
 
       </div>

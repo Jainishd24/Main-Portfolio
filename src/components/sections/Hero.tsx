@@ -1,121 +1,214 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Mail, ArrowRight, ArrowDownToLine, Sparkles } from "lucide-react";
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Mail, ArrowRight, Github, Linkedin, Sparkles, Code } from "lucide-react";
 import { profile } from "@/data/portfolioData";
 
 export default function Hero() {
+  const [titleIdx, setTitleIdx] = useState(0);
+
+  // Cycle through titles every 3 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTitleIdx((prev) => (prev + 1) % profile.titles.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.1,
+        staggerChildren: 0.15,
         delayChildren: 0.1,
       },
     },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 0, y: 30 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.5, ease: "easeOut" as const },
+      transition: { duration: 0.6, ease: "easeOut" as const },
     },
   };
 
-  const stats = [
-    { label: "Internships Completed", value: "2" },
-    { label: "GitHub Repositories", value: "27+" },
-    { label: "Primary Architecture", value: "MERN" },
-    { label: "Graduating Year", value: "2027" },
+  // Floating background code blocks
+  const codeSnippets = [
+    { text: "const agent = new LangGraph();", top: "15%", left: "10%", delay: 0 },
+    { text: "await db.connect();", top: "45%", left: "5%", delay: 2 },
+    { text: "const RAG = new VectorDB();", top: "75%", left: "12%", delay: 4 },
+    { text: "import { motion } from 'framer-motion';", top: "25%", right: "8%", delay: 1 },
+    { text: "app.use('/api/v1', router);", top: "60%", right: "12%", delay: 3 },
+    { text: "const [auth, jwt] = useAuth();", top: "80%", right: "6%", delay: 5 },
   ];
 
   return (
-    <section className="min-h-[85vh] flex flex-col justify-center py-20 relative overflow-hidden">
-      {/* Decorative ambient background orb */}
-      <div className="absolute right-0 top-1/4 w-[30vw] h-[30vw] rounded-full bg-cyan-500/5 blur-[80px] pointer-events-none" />
+    <section className="min-h-[85vh] flex flex-col justify-center py-12 md:py-20 relative overflow-hidden">
+      {/* Subtle floating code snippets background */}
+      <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden opacity-[0.2] dark:opacity-[0.15]">
+        {codeSnippets.map((snippet, idx) => (
+          <motion.div
+            key={idx}
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ 
+              y: [-15, 15, -15], 
+              opacity: [0.3, 0.7, 0.3] 
+            }}
+            transition={{ 
+              duration: 8, 
+              repeat: Infinity, 
+              delay: snippet.delay,
+              ease: "easeInOut" 
+            }}
+            className="absolute font-mono text-[10px] sm:text-xs text-brand-cyan bg-slate-900/40 border border-white/5 rounded px-2.5 py-1"
+            style={{
+              top: snippet.top,
+              left: snippet.left,
+              right: snippet.right,
+            }}
+          >
+            <span className="flex items-center gap-1.5">
+              <Code size={10} className="text-brand-violet" />
+              {snippet.text}
+            </span>
+          </motion.div>
+        ))}
+
+        {/* Small floating particles */}
+        {[...Array(12)].map((_, i) => (
+          <motion.div
+            key={i}
+            animate={{
+              y: [0, -50, 0],
+              x: [0, Math.sin(i) * 20, 0],
+              scale: [1, 1.3, 1],
+              opacity: [0.15, 0.4, 0.15],
+            }}
+            transition={{
+              duration: 6 + (i % 4) * 2,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: i * 0.5,
+            }}
+            className="absolute w-1 h-1 bg-brand-violet rounded-full"
+            style={{
+              top: `${15 + (i * 7)}%`,
+              left: `${10 + (i * 8)}%`,
+            }}
+          />
+        ))}
+      </div>
 
       <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className="max-w-4xl"
+        className="max-w-4xl mx-auto flex flex-col items-center justify-center text-center relative z-10"
       >
-        {/* Hero Title */}
-        <motion.h1
-          variants={itemVariants}
-          className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-6 leading-[1.1]"
-        >
-          Hi, I&apos;m <span className="gradient-text-cyan-emerald font-extrabold">{profile.name.split(" ")[0]}</span>
-          <br />
-          <span className="text-slate-300 text-3xl sm:text-5xl lg:text-6xl font-medium mt-2 block">
-            {profile.title}
-          </span>
-        </motion.h1>
-
-        {/* Tagline */}
-        <motion.p
-          variants={itemVariants}
-          className="text-base sm:text-xl text-slate-400 leading-relaxed max-w-2xl mb-8"
-        >
-          {profile.tagline}
-        </motion.p>
-
-        {/* Actions */}
-        <motion.div
-          variants={itemVariants}
-          className="flex flex-wrap gap-4 mb-16"
-        >
-          <a
-            href="#projects"
-            className="inline-flex items-center gap-2 bg-gradient-to-r from-brand-cyan to-brand-emerald text-gray-950 font-bold px-6 py-3.5 rounded-full hover:shadow-[0_0_20px_rgba(6,182,212,0.3)] transition-all hover:scale-105"
+        {/* Narrative Content */}
+        <div className="flex flex-col items-center justify-center text-center">
+          {/* Tagline label */}
+          <motion.div
+            variants={itemVariants}
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-brand-cyan/20 bg-brand-cyan/5 w-fit mx-auto mb-6"
           >
-            Explore Projects
-            <ArrowRight size={18} />
-          </a>
-          
-          <a
-            href={profile.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 border border-slate-700 bg-slate-800/40 text-slate-200 hover:text-white hover:border-slate-500 px-6 py-3.5 rounded-full transition-all hover:scale-105"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            LinkedIn
-          </a>
+            <Sparkles size={13} className="text-brand-cyan animate-pulse" />
+            <span className="text-[10px] uppercase font-bold tracking-widest text-brand-cyan font-mono">
+              Ready to Engineer Scalable Products
+            </span>
+          </motion.div>
 
-          <a
-            href={profile.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 border border-slate-700 bg-slate-800/40 text-slate-200 hover:text-white hover:border-slate-500 px-6 py-3.5 rounded-full transition-all hover:scale-105"
+          {/* Heading Name */}
+          <motion.h1
+            variants={itemVariants}
+            className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-4 leading-none"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            GitHub
-          </a>
-        </motion.div>
+            <span className="text-slate-400 font-medium text-2xl sm:text-3xl block mb-2 font-mono">
+              hello, world. i&apos;m
+            </span>
+            <span className="gradient-text-cyan-emerald font-black">
+              {profile.name}
+            </span>
+          </motion.h1>
 
-        {/* Stats Grid */}
-        <motion.div
-          variants={itemVariants}
-          className="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full"
-        >
-          {stats.map((stat, index) => (
-            <div
-              key={index}
-              className="glass-card rounded-2xl p-5 border border-white/5 bg-slate-900/10 hover:border-brand-cyan/20 hover:bg-slate-950/20 text-center sm:text-left transition-all"
+          {/* Animated Rotating Subtitles */}
+          <motion.div
+            variants={itemVariants}
+            className="h-10 sm:h-12 flex items-center justify-center overflow-hidden mb-6"
+          >
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={titleIdx}
+                initial={{ y: 20, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: -20, opacity: 0 }}
+                transition={{ duration: 0.3, ease: "easeOut" }}
+                className="text-xl sm:text-2xl lg:text-3xl font-bold text-brand-violet font-mono border-r-2 border-brand-cyan/80 pr-1 typing-cursor"
+              >
+                {profile.titles[titleIdx]}
+              </motion.span>
+            </AnimatePresence>
+          </motion.div>
+
+          {/* One-Line Intro */}
+          <motion.p
+            variants={itemVariants}
+            className="text-sm sm:text-lg text-slate-400 leading-relaxed max-w-xl mx-auto mb-8"
+          >
+            {profile.tagline}
+          </motion.p>
+
+          {/* Action Buttons Grid */}
+          <motion.div
+            variants={itemVariants}
+            className="flex flex-wrap items-center justify-center gap-4 mb-8"
+          >
+            <a
+              href="#projects"
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-brand-cyan to-brand-violet text-white font-bold px-6 py-3.5 rounded-xl hover:shadow-[0_0_25px_rgba(6,182,212,0.35)] transition-all hover:scale-105"
             >
-              <div className="text-2xl sm:text-3xl font-bold text-white mb-1">
-                {stat.value}
-              </div>
-              <div className="text-[10px] sm:text-xs uppercase tracking-wider text-slate-500 font-semibold font-mono">
-                {stat.label}
-              </div>
-            </div>
-          ))}
-        </motion.div>
+              View Projects
+              <ArrowRight size={18} />
+            </a>
+
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 border border-brand-cyan/30 bg-brand-cyan/5 text-brand-cyan font-semibold px-6 py-3.5 rounded-xl hover:bg-brand-cyan/10 transition-all hover:scale-105"
+            >
+              Hire Me
+            </a>
+
+          </motion.div>
+
+          {/* Social icons row */}
+          <motion.div
+            variants={itemVariants}
+            className="flex items-center justify-center gap-4"
+          >
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl border border-slate-800 bg-slate-900/40 p-3 text-slate-400 hover:text-white hover:border-brand-cyan/35 transition-all hover:scale-110"
+              aria-label="GitHub Profile"
+            >
+              <Github size={18} />
+            </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl border border-slate-800 bg-slate-900/40 p-3 text-slate-400 hover:text-white hover:border-brand-cyan/35 transition-all hover:scale-110"
+              aria-label="LinkedIn Profile"
+            >
+              <Linkedin size={18} />
+            </a>
+          </motion.div>
+        </div>
       </motion.div>
     </section>
   );

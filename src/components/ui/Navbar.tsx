@@ -1,99 +1,142 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Menu, X, ArrowDownToLine } from "lucide-react";
+import { Menu, X, Search } from "lucide-react";
 import { navLinks, profile } from "@/data/portfolioData";
+import CommandPalette from "./CommandPalette";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
+  const [isCmdPaletteOpen, setIsCmdPaletteOpen] = useState(false);
 
+  // Sync scroll positioning & Scroll Spy active section
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
+      setScrolled(window.scrollY > 20);
+
+      // Scroll Spy active tracking logic
+      const sections = navLinks.map(l => l.href.substring(1));
+      let currentActive = "";
+      
+      for (const section of sections) {
+        const el = document.getElementById(section);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          // If top of section is close to top of viewport
+          if (rect.top <= 120 && rect.bottom >= 120) {
+            currentActive = `#${section}`;
+            break;
+          }
+        }
       }
+      setActiveSection(currentActive);
     };
+
     window.addEventListener("scroll", handleScroll);
+    handleScroll(); // Initial invocation
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  return (
-    <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-bg-dark/80 backdrop-blur-md border-b border-white/5 py-3 shadow-[0_4px_30px_rgba(0,0,0,0.3)]"
-          : "bg-transparent py-5"
-      }`}
-    >
-      <nav className="max-w-6xl mx-auto px-6 flex items-center justify-between">
-        {/* Logo */}
-        <a
-          href="#"
-          className="group text-xl font-bold tracking-tight text-white font-mono"
-        >
-          JD<span className="text-brand-cyan group-hover:animate-pulse">.</span>
-        </a>
 
-        {/* Desktop Links */}
-        <ul className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <li key={link.href}>
+
+  return (
+    <>
+      <header
+        className={`fixed top-4 inset-x-0 z-40 transition-all duration-300 px-6 max-w-5xl mx-auto`}
+      >
+        <nav 
+          className={`flex items-center justify-between px-6 py-3.5 rounded-full border transition-all duration-300 ${
+            scrolled
+              ? "bg-bg-dark/75 backdrop-blur-md border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)]"
+              : "bg-bg-dark/40 backdrop-blur-sm border-white/5"
+          }`}
+        >
+          {/* Logo */}
+          <a
+            href="#"
+            className="group text-lg font-bold tracking-tight text-white font-mono"
+          >
+            JD<span className="text-brand-cyan group-hover:text-brand-violet transition-colors">.</span>
+          </a>
+
+          {/* Desktop Navigation Links */}
+          <ul className="hidden md:flex items-center gap-6">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className={`text-xs font-semibold uppercase tracking-wider font-mono transition-colors ${
+                    activeSection === link.href
+                      ? "text-brand-cyan"
+                      : "text-slate-400 hover:text-white"
+                  }`}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          {/* Toolbar Actions */}
+          <div className="flex items-center gap-3">
+            {/* Search/Command Palette trigger shortcut badge */}
+            <button
+              onClick={() => setIsCmdPaletteOpen(true)}
+              className="hidden sm:inline-flex items-center gap-2 border border-white/5 bg-slate-950/40 text-slate-400 hover:text-white px-3 py-1.5 rounded-full text-xs font-mono font-medium transition-all"
+              title="Search command menu (Ctrl+K)"
+            >
+              <Search size={13} />
+              <span>Search</span>
+              <span className="bg-slate-900 border border-white/10 px-1 py-0.5 rounded text-[9px] text-slate-500 font-bold">
+                Ctrl K
+              </span>
+            </button>
+
+            {/* Mobile-only Search Button */}
+            <button
+              onClick={() => setIsCmdPaletteOpen(true)}
+              className="sm:hidden p-2 text-slate-400 hover:text-white transition-colors"
+              title="Open search menu"
+            >
+              <Search size={18} />
+            </button>
+
+
+
+            {/* Mobile Menu Toggle Button */}
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="md:hidden p-2 text-slate-400 hover:text-white transition-colors"
+              aria-label="Toggle Navigation Menu"
+            >
+              {isOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
+        </nav>
+
+        {/* Mobile Navigation Panel */}
+        {isOpen && (
+          <div className="md:hidden absolute top-full left-6 right-6 mt-3 bg-bg-dark/95 border border-white/10 px-6 py-6 flex flex-col gap-4 rounded-3xl shadow-2xl backdrop-blur-xl animate-[fade-in_0.2s_ease-out]">
+            {navLinks.map((link) => (
               <a
+                key={link.href}
                 href={link.href}
-                className="text-sm font-medium text-slate-400 hover:text-brand-cyan transition-colors"
+                onClick={() => setIsOpen(false)}
+                className={`text-sm font-semibold uppercase tracking-wider font-mono py-1.5 transition-colors ${
+                  activeSection === link.href ? "text-brand-cyan" : "text-slate-300 hover:text-white"
+                }`}
               >
                 {link.label}
               </a>
-            </li>
-          ))}
-        </ul>
+            ))}
+          </div>
+        )}
+      </header>
 
-        {/* Download Resume Button */}
-        <a
-          href={profile.resume}
-          download
-          className="hidden md:inline-flex items-center gap-2 rounded-full border border-brand-cyan/30 bg-brand-cyan/10 hover:bg-brand-cyan/20 px-5 py-2 text-sm font-medium text-brand-cyan transition-all hover:scale-105 duration-200"
-        >
-          <ArrowDownToLine size={16} />
-          Resume
-        </a>
-
-        {/* Mobile Menu Button */}
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden p-2 text-slate-400 hover:text-white transition-colors"
-          aria-label="Toggle Menu"
-        >
-          {isOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
-      </nav>
-
-      {/* Mobile Menu Panel */}
-      {isOpen && (
-        <div className="md:hidden absolute top-full inset-x-0 bg-bg-dark/95 border-b border-white/5 px-6 py-6 flex flex-col gap-4 shadow-2xl backdrop-blur-lg">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setIsOpen(false)}
-              className="text-base font-medium text-slate-300 hover:text-brand-cyan py-1 transition-colors"
-            >
-              {link.label}
-            </a>
-          ))}
-          <a
-            href={profile.resume}
-            download
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-brand-cyan/40 bg-brand-cyan/10 hover:bg-brand-cyan/20 py-3 text-sm font-medium text-brand-cyan mt-2"
-          >
-            <ArrowDownToLine size={16} />
-            Download Resume
-          </a>
-        </div>
-      )}
-    </header>
+      {/* Render Command Palette */}
+      <CommandPalette isOpen={isCmdPaletteOpen} setIsOpen={setIsCmdPaletteOpen} />
+    </>
   );
 }
