@@ -21,7 +21,7 @@ export default function Footer() {
               JD<span className="text-brand-cyan">.</span>
             </a>
             <p className="text-xs text-slate-500 font-mono mt-2 max-w-xs">
-              Computer Science undergraduate student focusing on scaling full-stack backends and deploying multi-agent AI ecosystems.
+              Computer Science undergraduate building scalable backends, full stack web apps and RAG-powered AI projects.
             </p>
           </div>
 

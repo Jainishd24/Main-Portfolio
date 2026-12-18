@@ -38,11 +38,11 @@ export default function Hero() {
 
   // Floating background code blocks
   const codeSnippets = [
-    { text: "const agent = new LangGraph();", top: "15%", left: "10%", delay: 0 },
+    { text: "const rag = new RAGPipeline();", top: "15%", left: "10%", delay: 0 },
     { text: "await db.connect();", top: "45%", left: "5%", delay: 2 },
-    { text: "const RAG = new VectorDB();", top: "75%", left: "12%", delay: 4 },
+    { text: "const chunks = splitText(pdf);", top: "75%", left: "12%", delay: 4 },
     { text: "import { motion } from 'framer-motion';", top: "25%", right: "8%", delay: 1 },
-    { text: "app.use('/api/v1', router);", top: "60%", right: "12%", delay: 3 },
+    { text: "app.use('/api/auth', authRoutes);", top: "60%", right: "12%", delay: 3 },
     { text: "const [auth, jwt] = useAuth();", top: "80%", right: "6%", delay: 5 },
   ];
 

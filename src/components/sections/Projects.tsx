@@ -11,7 +11,7 @@ export default function Projects() {
   const [expandedCaseStudy, setExpandedCaseStudy] = useState<string | null>(null);
 
   // List of unique categories for filters
-  const filterCategories = ["All", "AI", "Full Stack", "Backend", "Hackathon", "APIs", "Open Source"];
+  const filterCategories = ["All", "AI", "Full Stack", "Backend", "Hackathon", "APIs"];
 
   // Filter and search logic
   const filteredProjects = projects.filter((project) => {
@@ -34,44 +34,44 @@ export default function Projects() {
     }
   };
 
-  // Custom inline SVG illustrations for each project
+  // Simple illustrations that match what each project actually does
+  const flowBox = (label: string, color: string) => (
+    <div className={`px-2 py-1 rounded border text-[9px] font-mono ${color}`}>{label}</div>
+  );
+
   const renderProjectGraphic = (title: string) => {
     switch (title) {
       case "AgentForge AI":
         return (
           <div className="w-full h-36 relative bg-slate-950/70 rounded-xl overflow-hidden border border-white/5 flex items-center justify-center p-4">
-            {/* Multi-agent visual graph */}
             <div className="absolute inset-0 grid-bg opacity-10" />
-            <div className="flex gap-6 items-center relative z-10">
-              <div className="flex flex-col items-center">
-                <div className="w-9 h-9 rounded-full bg-brand-cyan/15 border border-brand-cyan flex items-center justify-center text-[10px] font-mono text-brand-cyan animate-pulse">
-                  Agent A
-                </div>
-                <span className="text-[9px] text-slate-500 font-mono mt-1">Researcher</span>
-              </div>
-              <div className="flex flex-col gap-1 items-center">
-                <div className="w-1.5 h-1.5 bg-brand-violet rounded-full animate-ping" />
-                <div className="w-12 h-[1px] bg-gradient-to-r from-brand-cyan to-brand-emerald" />
-              </div>
-              <div className="flex flex-col items-center">
-                <div className="w-10 h-10 rounded-full bg-brand-violet/15 border border-brand-violet flex items-center justify-center text-[10px] font-mono text-brand-violet">
-                  Agent B
-                </div>
-                <span className="text-[9px] text-slate-500 font-mono mt-1">LangGraph</span>
-              </div>
-              <div className="flex flex-col gap-1 items-center">
-                <div className="w-1.5 h-1.5 bg-brand-cyan rounded-full animate-ping" />
-                <div className="w-12 h-[1px] bg-gradient-to-r from-brand-violet to-brand-emerald" />
-              </div>
-              <div className="flex flex-col items-center">
-                <div className="w-9 h-9 rounded-full bg-brand-emerald/15 border border-brand-emerald flex items-center justify-center text-[10px] font-mono text-brand-emerald animate-pulse">
-                  Agent C
-                </div>
-                <span className="text-[9px] text-slate-500 font-mono mt-1">OpenAI</span>
-              </div>
+            <div className="flex items-center gap-2 relative z-10 flex-wrap justify-center">
+              {flowBox("PDF", "border-brand-cyan/40 bg-brand-cyan/10 text-brand-cyan")}
+              <span className="text-slate-600 text-xs">→</span>
+              {flowBox("Chunks", "border-brand-violet/40 bg-brand-violet/10 text-brand-violet")}
+              <span className="text-slate-600 text-xs">→</span>
+              {flowBox("Retrieve", "border-brand-emerald/40 bg-brand-emerald/10 text-brand-emerald")}
+              <span className="text-slate-600 text-xs">→</span>
+              {flowBox("LLM", "border-brand-cyan/40 bg-brand-cyan/10 text-brand-cyan")}
             </div>
             <div className="absolute bottom-2 left-2 text-[8px] font-mono text-slate-600 bg-slate-900 border border-white/5 px-1.5 rounded">
-              langgraph-swarms.py
+              rag-pipeline
+            </div>
+          </div>
+        );
+      case "Judgment Law AI":
+        return (
+          <div className="w-full h-36 relative bg-slate-950/70 rounded-xl overflow-hidden border border-white/5 flex items-center justify-center p-4">
+            <div className="absolute inset-0 grid-bg opacity-10" />
+            <div className="flex items-center gap-2 relative z-10 flex-wrap justify-center">
+              {flowBox("Case text", "border-brand-cyan/40 bg-brand-cyan/10 text-brand-cyan")}
+              <span className="text-slate-600 text-xs">→</span>
+              {flowBox("ML pipeline", "border-brand-violet/40 bg-brand-violet/10 text-brand-violet")}
+              <span className="text-slate-600 text-xs">→</span>
+              {flowBox("Granted / Rejected", "border-brand-emerald/40 bg-brand-emerald/10 text-brand-emerald")}
+            </div>
+            <div className="absolute bottom-2 left-2 text-[8px] font-mono text-slate-600 bg-slate-900 border border-white/5 px-1.5 rounded">
+              streamlit-app
             </div>
           </div>
         );
@@ -80,7 +80,6 @@ export default function Projects() {
           <div className="w-full h-36 relative bg-slate-950/70 rounded-xl overflow-hidden border border-white/5 flex flex-col justify-center p-4">
             <div className="absolute inset-0 grid-bg opacity-10" />
             <div className="flex justify-between items-end gap-2 h-16 px-6 relative z-10">
-              {/* SVG wellness index charts */}
               {[40, 75, 55, 90, 65, 80].map((h, i) => (
                 <div key={i} className="flex-1 flex flex-col items-center gap-1">
                   <motion.div
@@ -96,8 +95,8 @@ export default function Projects() {
               ))}
             </div>
             <div className="flex justify-between items-center text-[8px] text-slate-500 font-mono px-4 mt-2 border-t border-white/5 pt-2">
-              <span>Mood Analytics</span>
-              <span className="text-brand-emerald font-bold">Mental Index: 88.5</span>
+              <span>Score visualization</span>
+              <span className="text-brand-emerald font-bold">Live score</span>
             </div>
           </div>
         );
@@ -106,18 +105,12 @@ export default function Projects() {
           <div className="w-full h-36 relative bg-slate-950/70 rounded-xl overflow-hidden border border-white/5 flex items-center justify-center p-4">
             <div className="absolute inset-0 grid-bg opacity-10" />
             <div className="flex flex-col items-center relative z-10 gap-2">
-              {/* Secure Identity Shield widget */}
-              <div className="w-12 h-12 rounded-2xl bg-brand-cyan/15 border border-brand-cyan/40 flex items-center justify-center text-brand-cyan relative">
-                <div className="absolute inset-0 rounded-2xl bg-brand-cyan/5 border border-dashed border-brand-cyan/20 animate-spin" />
+              <div className="w-12 h-12 rounded-2xl bg-brand-cyan/15 border border-brand-cyan/40 flex items-center justify-center text-brand-cyan">
                 <Eye size={20} />
               </div>
-              <div className="text-[9px] text-brand-emerald font-mono uppercase tracking-widest bg-brand-emerald/10 border border-brand-emerald/20 px-2 py-0.5 rounded-full flex items-center gap-1">
-                <span className="h-1 w-1 bg-brand-emerald rounded-full animate-ping" />
-                ID Verified Secure
+              <div className="text-[9px] text-brand-emerald font-mono uppercase tracking-widest bg-brand-emerald/10 border border-brand-emerald/20 px-2 py-0.5 rounded-full">
+                UIDAI Hackathon
               </div>
-            </div>
-            <div className="absolute bottom-2 right-2 text-[8px] font-mono text-slate-600 bg-slate-900 border border-white/5 px-1.5 rounded">
-              uidai-auth-api
             </div>
           </div>
         );
@@ -125,34 +118,12 @@ export default function Projects() {
         return (
           <div className="w-full h-36 relative bg-slate-950/70 rounded-xl overflow-hidden border border-white/5 flex flex-col justify-center p-4">
             <div className="absolute inset-0 grid-bg opacity-10" />
-            {/* Visual server console simulator */}
             <div className="bg-slate-900/90 rounded border border-white/10 p-2 font-mono text-[9px] text-slate-400 space-y-1 overflow-hidden h-28">
-              <div className="text-brand-cyan">[API LOGS] Initializing task scheduler...</div>
-              <div className="text-slate-500">GET /api/v1/tasks - 200 OK (24ms)</div>
-              <div className="text-brand-emerald">POST /api/v1/checkout/success - Stripe Webhook Received</div>
-              <div className="text-brand-violet">SECURE - JWT Decoded: payload={"{role: 'admin'}"}</div>
-              <div className="text-slate-500">DB query latency: 12ms | Cache: HIT</div>
-            </div>
-          </div>
-        );
-      case "OpenEnv Email Triage":
-        return (
-          <div className="w-full h-36 relative bg-slate-950/70 rounded-xl overflow-hidden border border-white/5 flex items-center justify-center p-4">
-            <div className="absolute inset-0 grid-bg opacity-10" />
-            <div className="flex flex-col gap-1.5 w-full relative z-10">
-              {/* Mini email triage boxes */}
-              <div className="bg-slate-900 border border-white/5 rounded p-1.5 flex justify-between items-center text-[8px] font-mono">
-                <span className="text-slate-300 truncate max-w-[120px]">"DB Connection down in staging..."</span>
-                <span className="text-[7px] font-bold bg-brand-violet/20 border border-brand-violet/40 text-brand-violet px-1 rounded">CRITICAL</span>
-              </div>
-              <div className="bg-slate-900 border border-white/5 rounded p-1.5 flex justify-between items-center text-[8px] font-mono">
-                <span className="text-slate-300 truncate max-w-[120px]">"How to configure webhooks?"</span>
-                <span className="text-[7px] font-bold bg-brand-cyan/20 border border-brand-cyan/40 text-brand-cyan px-1 rounded">INQUIRY</span>
-              </div>
-              <div className="bg-slate-900 border border-white/5 rounded p-1.5 flex justify-between items-center text-[8px] font-mono">
-                <span className="text-slate-300 truncate max-w-[120px]">"Bug on mobile navbar checkout..."</span>
-                <span className="text-[7px] font-bold bg-brand-emerald/20 border border-brand-emerald/40 text-brand-emerald px-1 rounded">SUPPORT</span>
-              </div>
+              <div className="text-brand-cyan">POST /api/auth/login</div>
+              <div className="text-slate-500">auth: JWT + plan expiry check</div>
+              <div className="text-brand-violet">rbac: super-admin | admin | user</div>
+              <div className="text-brand-emerald">POST /api/webhooks/stripe — signature verified</div>
+              <div className="text-slate-500">company activated, plan expiry set</div>
             </div>
           </div>
         );
@@ -245,7 +216,7 @@ export default function Projects() {
                     </span>
                     {project.featured && (
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-brand-emerald/10 border border-brand-emerald/20 text-brand-emerald text-[9px] font-bold uppercase tracking-wider font-mono">
-                        <Sparkles size={8} /> Flagship
+                        <Sparkles size={8} /> Featured
                       </span>
                     )}
                   </div>

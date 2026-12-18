@@ -13,10 +13,10 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
   const [isVisible, setIsVisible] = useState(true);
 
   const logs = [
-    "Initializing DevpuraOS v2.0...",
-    "Establishing secure network socket...",
-    "Syncing MongoDB schemas & JWT validation modules...",
-    "Launching LangGraph Multi-Agent cluster...",
+    "Initializing portfolio...",
+    "Loading projects and experience...",
+    "Connecting Node.js, MongoDB and Next.js...",
+    "Preparing RAG and ML project demos...",
     "Deploying client environment on Vercel...",
     "Compilation successful. UI ready.",
   ];
@@ -82,7 +82,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
             {/* Progress Container */}
             <div className="space-y-2 mt-4">
               <div className="flex justify-between items-center text-[10px] sm:text-xs text-slate-500 font-mono">
-                <span>SYSTEM BUILD STATUS</span>
+                <span>LOADING PORTFOLIO</span>
                 <span className="text-brand-cyan font-bold">{progress}%</span>
               </div>
               <div className="h-1.5 w-full bg-slate-900 rounded-full overflow-hidden border border-white/5">

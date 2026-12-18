@@ -59,51 +59,39 @@ export default function About() {
   const strengths = [
     {
       icon: <Cpu size={20} className="text-brand-cyan" />,
-      title: "Agentic AI & LLMs",
-      desc: "Chaining specialized task agents with LangGraph state controllers, embedding databases, and custom system prompts.",
+      title: "AI & RAG Applications",
+      desc: "Building retrieval-augmented generation pipelines with LangChain, PDF parsing and streaming LLM responses, plus scikit-learn models in Python.",
     },
     {
       icon: <Terminal size={20} className="text-brand-violet" />,
       title: "Backend & Systems",
-      desc: "Structuring clean Express routes, JWT secure nodes, role authorizations, and optimizing MongoDB indexing.",
+      desc: "Structuring Express routes, JWT authentication, role-based access control and Stripe payment flows on top of MongoDB.",
     },
     {
       icon: <Database size={20} className="text-brand-emerald" />,
       title: "Full Stack Execution",
-      desc: "Delivering fast dynamic interfaces in Next.js/React integrated smoothly with robust microservices.",
+      desc: "Building responsive interfaces in Next.js and React that connect to REST APIs.",
     },
   ];
 
   const stats: StatItem[] = [
-    { 
-      label: "Projects Built", 
-      value: 12, 
-      suffix: "+", 
-      icon: <Code className="text-brand-cyan" size={18} /> 
+    {
+      label: "Projects",
+      value: 5,
+      suffix: "",
+      icon: <Code className="text-brand-cyan" size={18} />
     },
-    { 
-      label: "Technologies", 
-      value: 25, 
-      suffix: "+", 
-      icon: <Cpu className="text-brand-violet" size={18} /> 
+    {
+      label: "Internships",
+      value: 2,
+      suffix: "",
+      icon: <Terminal className="text-brand-emerald" size={18} />
     },
-    { 
-      label: "GitHub Commits", 
-      value: 640, 
-      suffix: "+", 
-      icon: <Terminal className="text-brand-emerald" size={18} /> 
-    },
-    { 
-      label: "Hackathons", 
-      value: 4, 
-      suffix: "", 
-      icon: <Award className="text-yellow-500" size={18} /> 
-    },
-    { 
-      label: "Certifications", 
-      value: 6, 
-      suffix: "+", 
-      icon: <User className="text-brand-cyan" size={18} /> 
+    {
+      label: "Certifications",
+      value: 5,
+      suffix: "",
+      icon: <Award className="text-yellow-500" size={18} />
     },
   ];
 
@@ -137,25 +125,25 @@ export default function About() {
             </div>
             
             <p className="text-slate-200 text-base sm:text-lg leading-relaxed mb-6 font-medium">
-              I am a final year B.Tech Computer Science student at SVKM NMIMS University with a deep passion for Full Stack Development and AI Engineering.
+              I am a final year B.Tech Computer Science student at NMIMS MPSTME, Shirpur, interested in backend engineering, full stack development and applied AI.
             </p>
             
             <p className="text-slate-400 text-sm sm:text-base leading-relaxed mb-6">
-              I love solving complex, real-world problems. My interest lies in building scalable, secure backend systems, structuring optimized database schemas, and architecting multi-agent AI ecosystems using state-of-the-art tools like LangGraph, Prompt Engineering, and RAG architectures.
+              I enjoy building practical products end to end: REST APIs with authentication and payments, full stack web apps, and AI projects such as a RAG-based document chat workspace and a bail outcome prediction app.
             </p>
 
             <ul className="grid gap-3 sm:grid-cols-2 text-xs sm:text-sm text-slate-300 font-mono">
               <li className="flex items-center gap-2">
                 <CheckCircle size={14} className="text-brand-emerald shrink-0" />
-                <span>NMIMS University CS Student</span>
+                <span>NMIMS Shirpur CS Student</span>
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle size={14} className="text-brand-emerald shrink-0" />
-                <span>LangGraph & AI Agents Developer</span>
+                <span>RAG & LLM App Developer</span>
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle size={14} className="text-brand-emerald shrink-0" />
-                <span>Decoupled API Architectures</span>
+                <span>REST APIs, JWT & RBAC</span>
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle size={14} className="text-brand-emerald shrink-0" />
@@ -192,7 +180,7 @@ export default function About() {
       </div>
 
       {/* Animated Statistics Grid */}
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mt-8 w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 w-full">
         {stats.map((stat, index) => (
           <motion.div
             key={index}

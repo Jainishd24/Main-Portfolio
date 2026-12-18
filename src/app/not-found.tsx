@@ -56,7 +56,7 @@ export default function NotFound() {
         newHistory.push(
           "guest_session: devpura-recruiter-node",
           "access_level: public_read",
-          "agent_status: searching_opportunities"
+          "status: open_to_opportunities"
         );
         break;
       default:

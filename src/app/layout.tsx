@@ -15,32 +15,33 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Jainish Devpura | Full Stack Developer & AI Engineer",
-  description: "B.Tech Computer Science student at NMIMS specializing in scalable Node.js backends, React/Next.js frontends, and multi-agent AI ecosystems with LangGraph.",
+  title: "Jainish Devpura | Full Stack & AI Developer",
+  description: "B.Tech Computer Science student at NMIMS Shirpur building scalable Node.js backends, React/Next.js apps, and RAG-powered AI projects.",
   keywords: [
     "Jainish Devpura",
     "Full Stack Developer",
-    "AI Engineer",
-    "MERN Stack Developer",
     "Backend Developer",
+    "Node.js Developer",
     "Next.js Developer",
-    "LangGraph AI",
+    "MERN Stack Developer",
+    "RAG",
+    "LangChain",
     "NMIMS Shirpur",
     "Software Engineer Portfolio",
   ],
   authors: [{ name: "Jainish Devpura", url: "https://github.com/Jainishd24" }],
   openGraph: {
-    title: "Jainish Devpura | Premium Developer Portfolio",
-    description: "I build scalable web applications and AI-powered products using modern technologies. View my projects, certifications, and timeline.",
-    url: "https://jainishdevpura.vercel.app",
+    title: "Jainish Devpura | Full Stack & AI Developer",
+    description: "Scalable backends, RAG-powered AI apps, and full stack projects. View my projects, certifications, and experience.",
+    url: "https://portfolio-theta-ruddy-65.vercel.app",
     siteName: "Jainish Devpura Portfolio",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jainish Devpura | Full Stack Developer & AI Engineer",
-    description: "B.Tech Computer Science student at NMIMS specializing in scalable Node.js backends, React/Next.js frontends, and LangGraph AI agent workflows.",
+    title: "Jainish Devpura | Full Stack & AI Developer",
+    description: "Node.js backends, Next.js apps, and RAG-powered AI projects.",
   },
   robots: {
     index: true,
