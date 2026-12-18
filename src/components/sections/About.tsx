@@ -82,8 +82,8 @@ export default function About() {
       icon: <Code className="text-brand-cyan" size={18} />
     },
     {
-      label: "Internships",
-      value: 2,
+      label: "Internship",
+      value: 1,
       suffix: "",
       icon: <Terminal className="text-brand-emerald" size={18} />
     },
