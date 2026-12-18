@@ -144,19 +144,6 @@ export const experience: JobExperience[] = [
     ],
     tech: ['Node.js', 'Express.js', 'MongoDB', 'JWT', 'Stripe', 'Joi', 'Postman'],
   },
-  {
-    company: 'Trio India (AWS)',
-    role: 'Web Development Intern',
-    period: 'May 2025 – Jun 2025',
-    location: 'Remote',
-    highlights: [
-      'Developed responsive, user-friendly web interfaces using HTML, CSS and JavaScript.',
-      'Deployed web applications using AWS services, gaining hands-on experience with cloud-based hosting.',
-      'Optimized UI performance and cross-browser compatibility.',
-      'Collaborated in an agile environment to deliver project features within deadlines.',
-    ],
-    tech: ['HTML', 'CSS', 'JavaScript', 'AWS'],
-  },
 ];
 
 export const projects: Project[] = [
